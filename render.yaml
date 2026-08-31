@@ -1,0 +1,16 @@
+# Render (https://render.com) — one-click deploy.
+# Push this folder to a GitHub repo, then "New" -> "Blueprint" and select it.
+services:
+  - type: web
+    name: matchcal
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: "echo build-ok"
+    startCommand: "node server.js"
+    healthCheckPath: "/healthz"
+    envVars:
+      - key: PORT
+        value: "3000"
+      - key: FD_TOKEN
+        sync: false   # optional: paste your football-data.org free token here
